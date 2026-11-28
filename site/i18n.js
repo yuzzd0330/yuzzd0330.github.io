@@ -135,6 +135,30 @@ function applyPortfolioLanguage() {
  document.title=portfolioLanguage==='en'?'Jingwei Liu · Project Archive':'Jingwei Liu · 项目档案';
  document.querySelector('meta[name="description"]').content=portfolioLanguage==='en'?'Jingwei Liu’s portfolio of accounting, financial analysis, research and consulting projects.':'刘婧玮的会计、财务分析与研究项目档案。';
  languageSwitch.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===portfolioLanguage)));
+  const portfolioDownload = document.querySelector(
+  '.contact-actions a.contact-primary'
+ );
+ if (portfolioDownload) {
+  const isEnglish = portfolioLanguage === 'en';
+  const downloadIcon =
+   portfolioDownload.querySelector('svg')?.outerHTML || '';
+
+  portfolioDownload.href = isEnglish
+   ? 'assets/Jingwei_Liu_Portfolio_EN.pdf'
+   : 'assets/jingwei-liu-portfolio-lite.pdf';
+
+  portfolioDownload.download = isEnglish
+   ? 'Jingwei_Liu_Portfolio_EN.pdf'
+   : '刘婧玮_审计与财务分析项目作品集.pdf';
+
+  portfolioDownload.setAttribute('aria-label', isEnglish
+   ? 'Download English portfolio PDF'
+   : '下载中文版作品集 PDF');
+
+  portfolioDownload.innerHTML = downloadIcon + (isEnglish
+   ? 'Download portfolio<span>PDF · 41 pages</span>'
+   : '下载作品集（轻量版）<span>PDF · 10 MB 以内 · 41 页</span>');
+ }
  translationObserver?.observe(document.body,{subtree:true,childList:true,characterData:true});
 }
 function setPortfolioLanguage(language) {
