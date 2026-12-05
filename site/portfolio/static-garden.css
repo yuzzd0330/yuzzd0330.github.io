@@ -1,0 +1,205 @@
+/* Still artwork stays in two dedicated side gutters; never behind the content. */
+.nature-rule{height:112px;gap:12px}
+.nature-rule>img{display:block;width:340px;max-width:56vw;height:auto;aspect-ratio:3/1;object-fit:contain;mix-blend-mode:normal;flex:none;background:transparent}
+.nature-rule:before,.nature-rule:after{opacity:.65}
+.personal-archive.profile-only .profile-page{max-width:1000px;position:relative}
+.personal-archive .profile-section{background:#fbfdff}
+.personal-archive .profile-section:nth-of-type(2n){background:linear-gradient(120deg,#f7fbff,#fff)}
+.static-garden-frame{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible;animation:none!important}
+.static-garden-frame>.garden-side{position:absolute;top:0;bottom:0;width:clamp(0px,calc((100vw - 1040px)/2 - 24px),150px);overflow:visible;pointer-events:none}
+.garden-side-left{right:calc(100% + 18px)}
+.garden-side-right{left:calc(100% + 18px)}
+.garden-side svg{display:block;width:100%;height:auto;overflow:hidden;animation:none!important;transform:none!important}
+/* Equal course cells keep every row and its text aligned. */
+.course-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.course-tags li,.course-tags li+li{margin:0;display:flex;align-items:center;min-width:0;min-height:70px;padding:13px 16px;font-size:15px;line-height:1.65;word-break:normal;overflow-wrap:normal;text-wrap:pretty}
+.course-tags li:before,.course-tags li:after{content:none;display:none}
+.school-badge img,.profile-affiliations img{mix-blend-mode:normal}
+/* Muted blue architectural edge, adapted from the approved gradient study. */
+.experience-card{isolation:isolate}
+.experience-card:after{content:'';position:absolute;right:0;top:0;width:49%;max-width:190px;height:126px;border:0;border-radius:0;transform:none;background:url("assets/experience-edge.svg") right top/100% 100% no-repeat;box-shadow:none;opacity:.9;pointer-events:none;z-index:0}
+.experience-card>*{position:relative;z-index:1}
+.experience-card .experience-symbol{margin-bottom:22px}
+/* One pale offset backing, attached to the blue note and moving with it. */
+.hero-decks .hero-pair .hero-caption{overflow:visible;isolation:isolate}
+.hero-decks .hero-pair .hero-caption:before{content:'';position:absolute;inset:5px -8px -7px 9px;background:#bbd3e5;border:1px solid #a8c5da;border-radius:12px;z-index:-2;pointer-events:none}
+.hero-decks .hero-pair .hero-caption:after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,#2e628d,#477ea4);z-index:-1;pointer-events:none}
+@media(max-width:1100px){.static-garden-frame>.garden-side{width:72px}.garden-side-left{right:calc(100% + 13px)}.garden-side-right{left:calc(100% + 13px)}}
+@media(max-width:760px){
+ .nature-rule{height:82px;width:91%;gap:6px}.nature-rule>img{width:255px;max-width:70vw;height:auto}
+ .course-tags{grid-template-columns:1fr}.course-tags li{min-height:58px;padding:12px 14px}
+ /* Keep both illustrations outside the reading area even on narrow screens. */
+ .static-garden-frame{position:absolute;inset:0;display:block;margin:0;padding:0;height:auto}
+ .static-garden-frame>.garden-side{position:absolute;top:0;bottom:0;width:24px}
+ .garden-side-left{right:calc(100% + 5px)}.garden-side-right{left:calc(100% + 5px)}
+ .experience-card:after{width:48%;max-width:180px;height:122px;right:0;top:0}
+}
+
+/* Local precision fixes: preserve the existing typography and layout. */
+.experience-card:after{right:-1px;top:-1px;background-size:100% 100%;max-width:none;width:45%;height:126px}
+.hero-decks .hero-pair .hero-caption:before{inset:6px -8px -6px 8px;box-shadow:7px 6px 0 -1px #d4e4ef,7px 6px 0 0 #b4ccdf}
+.thinking-path:before,.thinking-path:after{display:none;content:none}
+.thinking-card:after{top:0;right:0;width:22px;height:22px;border:0;border-radius:0 16px 0 0;background:linear-gradient(45deg,transparent 49%,#8db4d0 50%,#b7d2e5);opacity:.85}
+.case-visual:before,.secondary-visual:before{border:1px solid #91b6cf;background:linear-gradient(140deg,#ffffffb3,#b8d7eb88);box-shadow:10px 12px 0 -2px #bfd8e980}
+.contact-option{display:grid;grid-template-columns:34px minmax(0,1fr) 20px;gap:15px}
+.contact-option .jump-cue{margin:0;justify-self:center;align-self:center}
+.contact-icon{display:grid;place-items:center;line-height:1;padding:0}
+.contact-icon svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.image-dialog{overflow:hidden;padding:16px;max-height:94vh}
+.image-dialog header{display:flex;align-items:center;gap:12px;padding:0 0 12px}
+.image-dialog .zoom-close{display:grid;place-items:center;padding:0;line-height:1;flex:none;margin-left:auto}
+.zoom-close svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+.zoom-toolbar{display:flex;align-items:center;gap:8px;padding:0 0 12px;flex-wrap:wrap}
+.image-dialog .zoom-toolbar button,.image-dialog .zoom-toolbar a{width:auto;height:34px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;font-size:14px;background:#e4eef7}
+.zoom-viewport{overflow:auto;max-height:70vh;min-height:160px;touch-action:pan-x pan-y;cursor:grab;overscroll-behavior:contain}
+.image-dialog .zoom-viewport img{max-width:none;max-height:none;object-fit:initial;margin:0 auto;user-select:none}
+@media(max-width:760px){.experience-card:after{right:-1px;height:122px}.contact-option{gap:10px;padding:14px;grid-template-columns:30px minmax(0,1fr) 18px}.contact-icon{width:30px;height:30px}}
+
+/* Use the extracted approved composition directly, with its natural proportions. */
+.experience-card:after{background-image:url("assets/experience-edge-approved.png");background-size:contain;background-position:right top;background-repeat:no-repeat;right:-1px;top:-1px;width:52%;height:auto;aspect-ratio:1;max-width:200px;opacity:.9}
+@media(max-width:760px){.experience-card:after{width:49%;height:auto;max-width:180px}}
+
+/* Approved illustrated ending, real accessible contact controls above the artwork. */
+.personal-footer{background:#193f59 url("assets/footer-garden.png") center bottom/100% 100% no-repeat;color:#eef7ff;border:0;padding:90px 0 135px;min-height:440px}
+.personal-footer .wrap{width:min(1100px,82vw)}
+.personal-footer .footer-main{align-items:center;gap:60px}
+.personal-footer h2{color:#f1f8ff;font-size:30px}
+.personal-footer p,.personal-footer .kicker{color:#c5dfef}
+.personal-footer .contact-options{max-width:390px;min-width:0}
+.personal-footer .contact-option{background:linear-gradient(120deg,#80b1d21c,#9cc6df24);border:1px solid #9ac1d5;color:#f5fbff;box-shadow:inset 0 0 0 2px #b6d8e315}
+.personal-footer .contact-option:hover{background:#a1c9e333;border-color:#d3eaf7}
+.personal-footer .contact-option strong,.personal-footer .contact-option small,.personal-footer .jump-cue{color:#eef7ff}
+.personal-footer .contact-icon{background:#8ebad044;color:#eef7ff}
+.case-visual:after,.secondary-visual:after{display:none!important}
+.personal-archive .archive-art{display:none!important}
+.personal-archive .intro{min-height:0;grid-template-columns:1fr}
+/* Slightly smaller display and card headings, with readable body text. */
+.hero-copy h1{font-size:clamp(36px,3.8vw,56px)}
+.section h2{font-size:clamp(27px,2.8vw,36px)}
+.experience-card h3,.personal-archive .project h3{font-size:20px}
+.resume-entry h3{font-size:21px}
+.personal-archive .profile-section-body h2{font-size:27px}
+.personal-archive .profile-section h3{font-size:19px}
+.personal-archive .project p,.resume-entry p,.case-content p,.thinking-card p{font-size:16px;line-height:1.85}
+.garden-side svg{position:sticky;top:100px;width:100%;height:auto;max-height:none}
+@media(max-width:760px){.personal-footer{padding:55px 0 160px;background-size:auto 100%;background-position:right bottom}.personal-footer .wrap{width:84vw}.personal-footer .footer-main{gap:28px}.personal-footer h2{font-size:25px}.personal-footer .contact-options{max-width:none;width:100%}.personal-footer .contact-option strong{font-size:15px}.static-garden-frame>.garden-side{width:25px}.garden-side svg{top:90px}.section h2{font-size:27px}}
+
+/* A shorter ending with a gentle transition from the preceding pale section. */
+.personal-footer{position:relative;min-height:340px;padding:95px 0 90px;background-size:100% 100%}
+.personal-footer:before{content:'';position:absolute;inset:0 0 auto;height:75px;background:linear-gradient(#f8fbfd 0%,#f8fbfdd9 15%,#b3cfdf85 45%,#315f7930 75%,transparent);pointer-events:none}
+.personal-footer .footer-main{position:relative;z-index:1}
+/* Continuous full-height rails scroll naturally with the document. */
+.static-garden-frame>.garden-side{position:absolute;top:0;bottom:0}
+.garden-side>svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+.garden-side>svg svg{position:static;max-height:none}
+/* Override older, more specific page typography rules. */
+body .hero-copy h1{font-size:clamp(34px,3.35vw,49px)!important}
+body .section h2,body.personal-archive .intro h1,body .page-hero h1{font-size:clamp(27px,2.5vw,34px)!important}
+body.personal-archive .profile-section-body h2{font-size:25px!important}
+body.personal-archive .profile-heading h1{font-size:27px!important}
+body .case-content h3,body .thinking-card h3,body .resume-entry h3{font-size:20px!important}
+body.personal-archive .project h3,body .experience-card h3,body.personal-archive .interest-lines h3,body.personal-archive .hobby-grid h3{font-size:18px!important}
+body.personal-archive .profile-manifesto p,body.personal-archive .interest-lines p,body.personal-archive .working-style p,body.personal-archive .hobby-grid p{font-size:16px!important;line-height:1.85!important}
+body .personal-footer h2{font-size:27px!important}
+@media(max-width:760px){.personal-footer{padding:85px 0 120px;min-height:0;background-size:auto 100%;background-position:right bottom}.personal-footer:before{height:65px}.static-garden-frame>.garden-side{width:25px}.garden-side>svg{position:absolute;top:0;height:100%;width:100%}}
+
+@media(min-width:761px){.personal-footer{min-height:350px;padding:78px 0 100px}}
+
+/* Single continuous approved illustration, no repeated source segments. */
+.garden-side>svg{position:absolute;top:0;bottom:auto;height:auto;aspect-ratio:350/2172;width:100%}
+/* Compact body copy as requested, preserving a clear heading hierarchy. */
+body .hero-bio,body .section-intro,body .resume-entry p,body .case-content p,body .thinking-card p,body .experience-card p,body.personal-archive .project p,body.personal-archive .profile-manifesto p,body.personal-archive .interest-lines p,body.personal-archive .working-style p,body.personal-archive .hobby-grid p{font-size:15px!important;line-height:1.8!important}
+body .hero-caption p,body .work-desc,body .role,body .course-tags li,body .work-chip,body .personal-footer p{font-size:14px!important;line-height:1.75!important}
+body .resume-entry,body.personal-archive .profile-section{padding-top:24px;padding-bottom:24px}
+body .personal-footer .contact-option strong{font-size:16px}
+
+.garden-side>svg{height:100%;aspect-ratio:auto}
+
+/* Full-page measured artwork: uniform scale, no repeated segments. */
+.static-garden-frame{left:calc((100% - 100vw)/2 + 12px);right:calc((100% - 100vw)/2 + 12px);top:0;bottom:0;z-index:0;overflow:visible;pointer-events:none}
+.static-garden-frame>.page-fit-garden{display:block;position:absolute;top:0;left:0;width:100%;height:auto;max-width:none;object-fit:contain;animation:none;transform:none;mix-blend-mode:normal;opacity:1}
+@media(max-width:1100px){.personal-archive.profile-only main{padding-inline:12vw}.static-garden-frame{left:calc((100% - 100vw)/2 + 6px);right:calc((100% - 100vw)/2 + 6px)}}
+
+/* Approved soft footer. Background art always scales uniformly. */
+body .personal-footer{position:relative;isolation:isolate;overflow:hidden;border:0;background:#f8fbfd;min-height:clamp(420px,33.333vw,660px);padding:clamp(150px,14vw,280px) 0 clamp(90px,7vw,140px);}
+body .personal-footer::before{content:'';position:absolute;inset:0;height:auto;background:url("assets/footer-garden-soft.png") center bottom/cover no-repeat;mask-image:linear-gradient(to bottom,transparent,#000 12%);pointer-events:none;z-index:-1;}
+body .personal-footer .wrap{width:min(1100px,78vw);}
+body .personal-footer .footer-main{gap:54px;}
+body .personal-footer h2{color:#fff;text-shadow:0 1px 8px #20465b35;}
+body .personal-footer p,body .personal-footer .kicker{color:#f1f7fb;}
+body .personal-footer .contact-option{background:#315c7540;border-color:#e0eff7a6;box-shadow:none;backdrop-filter:blur(5px);}
+body .personal-footer .contact-option:hover{background:#315c7570;border-color:#fff;}
+body .personal-footer .contact-option strong,body .personal-footer .contact-option small{color:#fff;}
+@media(max-width:760px){body .personal-footer{min-height:0;padding:160px 0 110px;}body .personal-footer .wrap{width:84vw;}body .personal-footer::before{background-size:auto 100%;background-position:right bottom;}body .personal-footer .footer-main{gap:25px;}body .personal-footer .contact-options{max-width:100%;}body .personal-footer .contact-option{background:#315c7570;}}
+
+@media(min-width:761px){body .personal-footer .wrap{width:min(1100px,74vw);}body .personal-footer .contact-options{width:315px;flex-shrink:0;}}
+
+/* Contact values remain intact; lift cards away from the bird. */
+body .personal-footer .contact-options{width:390px;max-width:none;flex-shrink:0;transform:translateY(-36px);}
+body .personal-footer .contact-option strong{white-space:nowrap;overflow-wrap:normal;font-size:16px;}
+body .personal-footer .contact-option{display:grid;grid-template-columns:34px minmax(0,1fr) 20px;gap:13px;padding:15px 18px;}
+body .personal-footer .contact-option .jump-cue,body .personal-footer .external-cue{margin-left:0;}
+@media(max-width:760px){body .personal-footer .contact-options{width:100%;max-width:420px;transform:translateY(-10px);}body .personal-footer .contact-option strong{font-size:clamp(12px,3.5vw,16px);}body .personal-footer .contact-option{gap:10px;padding:15px 12px;}}
+
+/* Keep the approved wider vines wholly outside the text column. */
+.static-garden-frame>.page-fit-garden{width:calc(100% + 160px);left:-80px;height:auto;}
+@media(max-width:1100px){.static-garden-frame>.page-fit-garden{width:calc(100% + 100px);left:-50px;}}
+
+.static-garden-frame>.page-fit-garden{width:100%;left:0;height:auto;}
+@media(min-width:1101px){body.personal-archive.profile-only main{padding-left:185px;padding-right:185px;}}
+@media(max-width:1100px){.static-garden-frame>.page-fit-garden{width:100%;left:0;}body.personal-archive.profile-only main{padding-left:17vw;padding-right:17vw;}}
+
+/* Native-pixel side strips: no enlargement, stretching or tiled repeats. */
+.static-garden-frame>.native-vine{position:absolute;top:0;width:145px;height:2172px;max-width:none;overflow:hidden;pointer-events:none;}
+.static-garden-frame>.native-vine-left{left:0;}
+.static-garden-frame>.native-vine-right{right:0;}
+.personal-archive .profile-page{min-height:2172px;}
+@media(max-width:1100px){.static-garden-frame>.native-vine{width:12vw;height:auto;aspect-ratio:145/2172;}.personal-archive .profile-page{min-height:0;}}
+
+/* One shared type scale across the personal website. */
+:root{--text-body:15px;--text-label:14px;--text-card-title:22px;--text-page-title:34px;--text-leading:1.85;}
+body .case-content p,body .analysis-dl dd,body .resume-entry p,body .resume-entry li,body .thinking-card p,body .experience-card p,body .section-intro,body .hero-bio,body.personal-archive .project p,body.personal-archive .profile-manifesto p,body.personal-archive .interest-lines p,body.personal-archive .working-style p,body.personal-archive .hobby-grid p,body.personal-archive .intro p,body.personal-archive .detail-overview p,body.personal-archive .story-part p{font-size:var(--text-body)!important;line-height:var(--text-leading)!important;}
+body .analysis-dl dt,body .role,body .work-chip,body .course-tags li,body .case-content .kicker,body .resume-entry time{font-size:var(--text-label)!important;line-height:1.75!important;}
+body .case-secondary .case-content h3,body .case-content h3{font-size:var(--text-card-title)!important;line-height:1.55!important;}
+body.personal-archive .intro h1,body .page-heading h1{font-size:var(--text-page-title)!important;line-height:1.4!important;}
+body.personal-archive .intro{padding:65px 0 20px;min-height:0;display:block;}
+body.personal-archive .intro .archive-stamp,body.personal-archive .intro .archive-art{display:none!important;}
+body.personal-archive .intro p{max-width:850px;}
+.portfolio-download{margin:20px 0 35px;}
+.portfolio-download a{display:inline-flex;align-items:center;gap:10px;padding:12px 23px;border-radius:99px;background:#295575;color:#fff;font-size:15px;}
+.portfolio-download svg{width:18px;height:18px;}
+body .analysis-dl{grid-template-columns:90px minmax(0,1fr);}
+@media(max-width:760px){:root{--text-card-title:21px;--text-page-title:30px;}body.personal-archive .intro{padding-top:42px;}}
+
+/* Approved understated honours: book, cup and pale laurel. */
+body .award-card{position:relative;overflow:hidden;padding:29px 28px 38px;border:1px solid #c8ddeb;border-radius:16px;background:linear-gradient(135deg,#fff 25%,#f2f8fd);box-shadow:none;}
+body .award-card::before,body .award-card::after{display:none!important;}
+body .award-card .award-symbol{display:block;width:46px;height:46px;margin:0 0 20px;color:#648ca8;font-size:0;}
+body .award-card .award-symbol svg{width:100%;height:100%;}
+body .award-card small{font-size:12px;letter-spacing:1.2px;color:#6489a5;}
+body .award-card h3{font-family:var(--serif);font-size:22px;line-height:1.6;margin:15px 0 17px;min-height:71px;}
+body .award-card p{font-size:15px;color:#66849a;}
+body .award-card>strong{display:block;font-size:24px;margin:24px 0 17px;font-weight:500;color:#315c7b;}
+body .award-card>span:last-of-type{font-size:15px;line-height:1.85;display:block;max-width:30ch;color:#66849a;}
+body .award-card .award-branch{position:absolute;right:18px;bottom:15px;width:70px;height:65px;color:#92b1c8;opacity:.4;pointer-events:none;}
+body.personal-archive:not(.profile-only) main{padding-top:24px;}
+body.personal-archive .intro{padding-top:25px;}
+@keyframes archive-arrive{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){.motion-ready .intro.reveal.visible,.motion-ready .archive-stage-filters.reveal.visible,.motion-ready .portfolio-download.reveal.visible,.motion-ready .featured-card.reveal.visible,.motion-ready .featured-section>.section-heading.reveal.visible,.motion-ready .award-card.reveal.visible{animation:archive-arrive .7s cubic-bezier(.2,.65,.25,1) var(--reveal-delay,0ms) both;}.personal-archive .featured-card{transition:transform .3s,box-shadow .3s;}.personal-archive .featured-card:hover{transform:translateY(-5px);box-shadow:0 12px 26px #315b7e12;}}
+/* Content interactions: coherent deck movement, identity-preserving filtering. */
+.hero-decks.is-switching .hero-work,.hero-decks.is-switching .hero-caption{transition:none!important;}
+.hero-pair.is-leaving .hero-work>*,.hero-pair.is-leaving .hero-caption>*{visibility:visible!important;}
+.project.is-reordering{animation:none!important;transition:none!important;}
+.filter-ghost{opacity:1;transform:none;overflow:hidden;}
+.mini-bar[role=button]{cursor:pointer;outline-offset:5px;transition:filter .25s,box-shadow .25s;}
+.mini-bar[role=button]:hover,.mini-bar.is-selected{filter:brightness(1.15);box-shadow:0 0 0 2px #4b83a5;}
+.chart-selection{font-size:12px!important;color:#52758f;margin:8px 0 0!important;line-height:1.6;min-height:20px;}
+.hero-pair .chart-selection+.hero-finding{margin-top:14px;}
+.live-chart-bar{transition:height .6s cubic-bezier(.2,.7,.25,1),background .25s,box-shadow .25s;}
+.live-chart-bar[aria-pressed=true]{box-shadow:0 0 0 2px #6c9bb9;}
+@media(prefers-reduced-motion:reduce){.mini-bar,.live-chart-bar{transition:none!important;}}
+
+/* Reserve a year-label row before the interactive chart annotation. */
+.hero-pair .hero-work .chart-selection{position:static;display:block;clear:both;margin:40px 0 0!important;min-height:38px;line-height:1.65!important;padding:0 4px;}
+.hero-pair .hero-work .mini-bar em{bottom:-28px;line-height:20px;}
+.hero-pair .chart-selection+.hero-finding{margin-top:10px;}
