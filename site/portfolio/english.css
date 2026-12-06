@@ -32,3 +32,21 @@ html[lang=en] .contact-option strong{overflow-wrap:normal;}
 
 .personal-archive .personal-links .language-switch{display:inline-flex!important;}
 html[lang=en] .profile-heading h1 span{margin-top:5px;}
+
+/* Compact course labels in both languages; size follows the course title. */
+body .course-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;}
+body .course-tags li,body .course-tags li+li{
+ flex:0 1 auto;width:auto;max-width:100%;min-height:0;margin:0;
+ padding:8px 12px;line-height:1.5!important;border-radius:8px;
+ background:#f2f8fc;border:1px solid #d5e5ef;text-wrap:normal;
+}
+html[lang=en] .zoom-asset::after{content:"⊕ Enlarge";}
+html[lang=en] .personal-footer .footer-main h2{
+ font-family:Georgia,"Times New Roman",serif;letter-spacing:normal;word-spacing:normal;
+ font-kerning:normal;font-variant-ligatures:common-ligatures;line-height:1.3;
+}
+.personal-footer .kicker{font-family:Arial,sans-serif;word-spacing:normal;letter-spacing:.14em;}
+@media(max-width:560px){
+ body .course-tags{gap:8px;}
+ body .course-tags li,body .course-tags li+li{padding:8px 10px;max-width:100%;}
+}
