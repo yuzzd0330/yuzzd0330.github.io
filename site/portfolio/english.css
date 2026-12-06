@@ -29,3 +29,6 @@ html[lang=en] .contact-option strong{overflow-wrap:normal;}
  html[lang=en] .hero-caption h3{font-size:20px;}
  html[lang=en] .analysis-dl>div{grid-template-columns:1fr;gap:6px;}
 }
+
+.personal-archive .personal-links .language-switch{display:inline-flex!important;}
+html[lang=en] .profile-heading h1 span{margin-top:5px;}

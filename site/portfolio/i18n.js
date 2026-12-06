@@ -83,6 +83,7 @@ Object.assign(PORTFOLIO_DICTIONARY,{"首页":"Home","菜单":"Menu","收起":"Cl
 if(typeof APPLE_PROJECT!=='undefined')PORTFOLIO_PROJECT_EN[APPLE_PROJECT.id] = APPLE_PROJECT_EN;
 Object.assign(PORTFOLIO_DICTIONARY,{"年度损失与期末准备，需要分开读。":"Read annual losses and closing allowances separately.","2023–2025 年的年度损失为 11.50、1.83、0.47 十亿元人民币，期末准备比例为 25.30%、12.48%、2.69%。前者反映当期损失，后者反映期末余额的减值程度；还应结合存货规模与在产品占比，检验结论是否一致。":"Annual losses in 2023–2025 were RMB 11.50bn, RMB 1.83bn and RMB 0.47bn; closing allowance ratios were 25.30%, 12.48% and 2.69%. One measures the period’s loss, the other impairment of closing balances. Inventory scale and work-in-progress share provide further checks.","负责投资者评价，保留判断条件。":"An investor assessment with explicit conditions.","我负责 Part 6，结合年度损失、期末准备比例、存货规模与在产品占比进行评价，区分周期性价格回升和结构性改善，并提出后续检验：当 DRAM 价格走弱时，成本与产品结构改善能否持续。完整展示为团队共同成果。":"I prepared Part 6, assessing annual losses, closing allowances, inventory scale and work-in-progress share. I distinguished cyclical price recovery from structural improvements, asking whether lower costs and a better product mix could persist if DRAM prices weakened. The complete presentation is a team output.","来源：小组展示第 26 页 · 本人负责 Part 6 投资者评价。":"Source: team presentation, p. 26 · My contribution: Part 6 investor assessment.","查看原始分析图表":"View the source chart","期末存货减值准备 / 存货原值":"Closing inventory allowance / gross inventory","% · 期末比例":"% · Closing ratio","适合窗口":"Fit to window","打开原图 ↗":"Open original ↗","关闭图片":"Close image","缩小":"Zoom out","放大":"Zoom in","探索项目":"Explore project","项目主题和阶段筛选":"Filter by topic & study stage","跨行业会计舞弊模式研究":"Cross-industry accounting fraud patterns"});
 Object.assign(PORTFOLIO_DICTIONARY,{"新加坡国立大学 · 商学院":"National University of Singapore · NUS Business School","会计与财务分析 · 理学硕士":"MSc in Accounting and Financial Analytics","西交利物浦大学 · 西浦国际商学院":"Xi’an Jiaotong-Liverpool University · International Business School Suzhou (IBSS)","中国太平洋财产保险股份有限公司苏州分公司":"China Pacific Property Insurance Co., Ltd., Suzhou Branch","上海市海华永泰（苏州）律师事务所":"Shanghai Hiways (Suzhou) Law Firm","苏亚金诚会计师事务所 · 苏州分所":"SuyaJincheng Certified Public Accountants LLP, Suzhou Branch","苏亚金诚 · 苏州":"SuyaJincheng CPAs · Suzhou","海华永泰 · 苏州":"Shanghai Hiways · Suzhou","发展企划部 · 实习生":"Development and Planning Intern","民商事部 · 实习生":"Civil and Commercial Department Intern","审计二部 · 审计实习生":"Audit Intern · Audit Department II","暑期企业咨询 · 巴厘岛与日本白马投资比较":"IBSS Summer Business Consulting · Bali vs. Hakuba Investment Comparison","SURF · 跨行业会计舞弊模式研究":"SURF Research Project · Cross-Industry Accounting Fraud Patterns"});
+Object.assign(PORTFOLIO_DICTIONARY,{"新加坡国立大学":"National University of Singapore","西交利物浦大学":"Xi’an Jiaotong-Liverpool University","硕士阶段：把财务判断与数据分析连接起来。":"Graduate work: connecting financial judgement with data analysis.","围绕存货计量、收入与利润预测、零售效率及销售波动，保留原始模型、代码与团队成果，并明确我的分析范围。":"Projects on inventory measurement, revenue and earnings forecasts, retail efficiency and sales variability, with source models, code, team outputs and my contribution clearly identified.","本科阶段：从专业基础，走向独立研究与真实商业问题。":"Undergraduate work: from accounting foundations to independent research and business questions.","收录毕业项目、SURF 舞弊研究、企业咨询与会计课程成果，展示财务分析、证据核查及英文研究表达的积累。":"Final-year projects, SURF fraud research, business consulting and accounting coursework, developing financial analysis, evidence review and English research communication.","主导航":"Main navigation","切换首页项目":"Select a featured project","切换长鑫存储分析视角":"Select a CXMT analytical perspective","经历页目录":"Experience page contents","放大长鑫存储分析图表":"Enlarge the CXMT analysis chart","年度减值损失与期末准备比例的原始分析图":"Original chart of annual impairment losses and closing allowance ratios","放大 Apple 估值报告":"Enlarge the Apple valuation report","苹果公司英文估值报告原始页面":"Original page from the Apple valuation report","查看完整SURF研究海报":"View the complete SURF poster","SURF团队研究海报局部，点击查看完整原图":"Excerpt from the SURF team poster; open the complete image","新加坡国立大学校徽":"National University of Singapore logo","下载中文版作品集 PDF":"Download the Chinese portfolio PDF","下载英文版作品集 PDF":"Download the English portfolio PDF"});
 const languageParameter = new URLSearchParams(location.search).get('lang');
 let portfolioLanguage = languageParameter === 'en' ? 'en' : 'zh';
 const originalText = new WeakMap();
@@ -107,7 +108,7 @@ const languageSwitch=document.createElement('nav');
 languageSwitch.id='language-switch';languageSwitch.className='language-switch';languageSwitch.setAttribute('aria-label','Language / 语言');
 languageSwitch.innerHTML='<button type="button" data-language="zh" lang="zh-CN">中文</button><button type="button" data-language="en" lang="en">EN</button>';
 document.querySelector('.personal-links')?.append(languageSwitch);
-const excludedTranslation = el => el?.closest('script,style,noscript,#preview-body,#language-switch,.file-info small');
+const excludedTranslation = el => el?.closest('script,style,noscript,#language-switch,.file-info small');
 let translationObserver;
 function applyPortfolioLanguage() {
  translationObserver?.disconnect();
@@ -137,7 +138,11 @@ function applyPortfolioLanguage() {
 
  const page=location.pathname.split('/').pop()||'index.html';
  const pageTitle=page==='index.html'?'Read the numbers. Follow the evidence.':page==='experience.html'?'Experience & CV':page==='about.html'?'About me':'Projects';
- if(portfolioLanguage==='en')document.title=pageTitle+' · Jingwei Liu';
+ if(portfolioLanguage==='en'){
+  const title=(typeof currentProject!=='undefined'&&currentProject?portfolioTranslate(currentProject.title):pageTitle)+' · Jingwei Liu';
+  if(document.title!==title)document.title=title;
+  document.querySelectorAll('.hero-name>span,.profile-heading h1>span').forEach(e=>{if(e.textContent!=='Michelle')e.textContent='Michelle'});
+ }
  document.querySelector('meta[name="description"]')?.setAttribute('content',portfolioLanguage==='en'?'Jingwei Liu — accounting, financial analysis, audit and research. Explore projects, experience and personal interests.':'刘婧玮的会计、财务分析与研究项目档案。');
  document.querySelectorAll('a[href]').forEach(a=>{
   const raw=a.getAttribute('href');
@@ -189,6 +194,7 @@ function applyPortfolioLanguage() {
    : '下载作品集（轻量版）<span>PDF · 10 MB 以内 · 41 页</span>');
  }
  translationObserver?.observe(document.body,{subtree:true,childList:true,characterData:true});
+ if(document.querySelector('title'))translationObserver?.observe(document.querySelector('title'),{childList:true,characterData:true,subtree:true});
 }
 function setPortfolioLanguage(language) {
  if(!['zh','en'].includes(language))return;
