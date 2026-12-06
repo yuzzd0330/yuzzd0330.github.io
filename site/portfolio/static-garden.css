@@ -203,3 +203,24 @@ body.personal-archive .intro{padding-top:25px;}
 .hero-pair .hero-work .chart-selection{position:static;display:block;clear:both;margin:40px 0 0!important;min-height:38px;line-height:1.65!important;padding:0 4px;}
 .hero-pair .hero-work .mini-bar em{bottom:-28px;line-height:20px;}
 .hero-pair .chart-selection+.hero-finding{margin-top:10px;}
+
+/* Shared download controls and section-opening ornament. */
+.personal-links .nav-resume,.portfolio-download a{
+ background:#295575;color:#fff;border:1px solid #295575;
+ transition:background-color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.personal-links .nav-resume:hover,.personal-links .nav-resume:focus-visible,
+.portfolio-download a:hover,.portfolio-download a:focus-visible{
+ background:#386f96;border-color:#386f96;color:#fff;
+ transform:translateY(-3px);box-shadow:0 8px 18px #244f7624;
+}
+body:not(.personal-archive) main>.section>.nature-rule{
+ margin-top:-46px;margin-bottom:34px;
+}
+@media(max-width:760px){
+ body:not(.personal-archive) main>.section>.nature-rule{margin-top:-30px;margin-bottom:24px;height:84px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .personal-links .nav-resume,.portfolio-download a{transition:none;}
+ .personal-links .nav-resume:hover,.portfolio-download a:hover{transform:none;}
+}
